@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+import 'result_screen.dart';
+
+class FormScreen extends StatefulWidget {
+  const FormScreen({Key? key}) : super(key: key);
+
+  @override
+  State<FormScreen> createState() => _FormScreenState();
+}
+
+class _FormScreenState extends State<FormScreen> {
+  String _headShape = 'ไม่แน่ใจ';
+  String _pattern = 'ไม่แน่ใจ';
+  String _behavior = 'ไม่แน่ใจ';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('ข้อมูลลักษณะเพิ่มเติม')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.amber.shade50,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.amber.shade300),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.info_outline, color: Colors.amber.shade800),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Text(
+                      'การระบุพฤติกรรมหรือรูปทรงเพิ่มเติม จะช่วยเพิ่มความแม่นยำของระบบให้สูงขึ้น',
+                      style: TextStyle(fontSize: 13, color: Colors.black87),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            
+            _buildDropdownSection(
+              title: '1. ลักษณะรูปทรงของหัวงู',
+              value: _headShape,
+              items: ['ไม่แน่ใจ', 'หัวรูปสามเหลี่ยม / หัวลูกศร', 'หัวกลมมน / เรียวยาว'],
+              onChanged: (val) => setState(() => _headShape = val!),
+            ),
+            
+            _buildDropdownSection(
+              title: '2. ลวดลายหรือสีสันที่เด่นชัด',
+              value: _pattern,
+              items: ['ไม่แน่ใจ', 'ลายปล้องขวางลำตัว', 'ลายจุดกลม / ดอกดวง', 'สีเรียบกลมกลืนสีเดียว'],
+              onChanged: (val) => setState(() => _pattern = val!),
+            ),
+            
+            _buildDropdownSection(
+              title: '3. พฤติกรรมที่สังเกตเห็น',
+              value: _behavior,
+              items: ['ไม่แน่ใจ', 'แผ่แม่เบี้ยยกคอสูง', 'ขดตัวแน่นส่งเสียงขู่ฟ่อ', 'พยายามเลื้อยหนี'],
+              onChanged: (val) => setState(() => _behavior = val!),
+            ),
+            
+            const SizedBox(height: 40),
+            Center(
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(250, 55),
+                  backgroundColor: Colors.blue.shade700,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                ),
+                child: const Text('เริ่มวิเคราะห์สายพันธุ์', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ResultScreen(headShape: _headShape, behavior: _behavior),
+                    ),
+                  );
+                },
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdownSection({required String title, required String value, required List<String> items, required ValueChanged<String?> onChanged}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 8),
+          DropdownButtonFormField<String>(
+            value: value,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            ),
+            isExpanded: true,
+            items: items.map((val) => DropdownMenuItem(value: val, child: Text(val))).toList(),
+            onChanged: onChanged,
+          ),
+        ],
+      ),
+    );
+  }
+}
