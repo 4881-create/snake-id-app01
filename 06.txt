@@ -1,0 +1,87 @@
+import 'package:flutter/material.dart';
+
+class ResultScreen extends StatelessWidget {
+  final String headShape;
+  final String behavior;
+
+  const ResultScreen({Key? key, required this.headShape, required this.behavior}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    // ตรรกะประเมินผลจำลอง (Mock-up logic)
+    bool isDangerous = (headShape.contains('สามเหลี่ยม') || behavior.contains('แผ่แม่เบี้ย'));
+    
+    Color alertColor = isDangerous ? Colors.red.shade600 : Colors.green.shade600;
+    String dangerStatus = isDangerous ? 'อันตราย: มีพิษร้ายแรง 🔴' : 'โปรดระวัง: พิษอ่อน หรือ ไม่มีพิษ 🟢';
+    String snakeName = isDangerous ? 'งูเห่าไทย (Naja kaouthia)' : 'งูสิงตาโต (Ptyas mucosa)';
+    String confidence = isDangerous ? 'ความแม่นยำคาดการณ์: 89%' : 'ความแม่นยำคาดการณ์: 82%';
+    
+    String advice = isDangerous 
+      ? '• ถอยห่างจากงูอย่างน้อย 3 เมตรและห้ามละสายตา\n• ห้ามใช้ไม้ตีหรือพยายามจับเองเด็ดขาด\n• หากถูกกัด ให้ล้างแผล เคลื่อนไหวให้น้อยที่สุด และรีบไปพบแพทย์'
+      : '• ถึงไม่มีพิษรุนแรงแต่ไม่ควรจับด้วยมือเปล่าเพราะอาจติดเชื้อจากแผลกัดได้\n• ใช้ไม้ยาวเคาะพื้นไล่ให้เลื้อยไปในทิศทางเปิด\n• หากงูติดอยู่ในบ้าน แนะนำให้แจ้งผู้เชี่ยวชาญช่วยย้าย';
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('ผลการวิเคราะห์ระบบ')),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: alertColor,
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Text(
+                dangerStatus,
+                style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+            ),
+            const SizedBox(height: 24),
+            
+            const Text('สายพันธุ์ที่วิเคราะห์ได้ใกล้เคียงที่สุด:', style: TextStyle(color: Colors.grey, fontSize: 14)),
+            const SizedBox(height: 4),
+            Text(snakeName, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            Text(confidence, style: TextStyle(color: Colors.blue.shade700, fontWeight: FontWeight.w500)),
+            
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16.0),
+              child: Divider(),
+            ),
+            
+            const Text('📋 แนวทางการปฏิบัติทันที:', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.orangeIndexed)),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: Colors.grey.shade100, borderRadius: BorderRadius.circular(12)),
+              child: Text(advice, style: const TextStyle(fontSize: 15, height: 1.6, color: Colors.black87)),
+            ),
+            
+            const Spacer(),
+            
+            SizedBox(
+              width: double.infinity,
+              height: 60,
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.redAccent.shade700,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                ),
+                icon: const Icon(Icons.phone, size: 24),
+                label: const Text('โทรแจ้งกู้ภัยด่วน (199 / 1669)', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                onPressed: () {
+                  // เชื่อมต่อระบบโทรออกจริงผ่านแพ็กเกจ url_launcher ในอนาคต
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
